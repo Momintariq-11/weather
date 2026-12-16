@@ -11,6 +11,8 @@ from forecast import ADVICE, WeekModel, air_level, predict_week
 from live_data import get_google, get_live, google_days, google_now, join_google, part_of_day
 from measured_data import last_24_hours, load_measured, sensors_now
 
+CITIES = ["Lahore", "Faisalabad"]
+
 # How strong the cloud layer is, and its colour (red, green, blue from 0 to 1)
 CLOUDS = {"clear": (0.15, "1 1 1"), "cloudy": (0.32, "1 1 1"), "fog": (0.36, "1 1 1"),
           "smog": (0.42, "0.85 0.7 0.48"), "rain": (0.28, "0.8 0.85 0.9"), "storm": (0.28, "0.7 0.75 0.85")}
@@ -199,10 +201,26 @@ def load_city(city):
     return now, daily, means, note, sensors, measured, hours
 
 
+def remember(name, value):
+    """Keep a choice in the page address. The online host cuts the connection every 5 minutes and then forgets it."""
+    if st.query_params.get(name) != value:
+        st.query_params[name] = value
+
+
+def choose_city():
+    """The Lahore / Faisalabad buttons."""
+    if "city" not in st.session_state:
+        saved = st.query_params.get("city")
+        st.session_state["city"] = saved if saved in CITIES else CITIES[0]
+    city = st.radio("City", CITIES, key="city", horizontal=True, label_visibility="collapsed")
+    remember("city", city)
+    return city
+
+
 @st.fragment(run_every=300)  # look again every 5 minutes, so the page and its background follow the real weather
 def show_live_page():
     sky = st.container()
-    city = st.radio("City", ["Lahore", "Faisalabad"], horizontal=True, label_visibility="collapsed")
+    city = choose_city()
     clock = pd.Timestamp.now(tz="Asia/Karachi").tz_localize(None)
     loading = st.empty()
     if "live_loaded" not in st.session_state:  # only the first time. Later the old values stay until the new ones come

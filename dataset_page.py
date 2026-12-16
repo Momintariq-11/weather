@@ -12,7 +12,7 @@ import streamlit as st
 
 from cleaning import FEATURES, clean
 from download_data import ALERT_LIMIT
-from live_page import count, humidity_words, make_skeleton, wind_words
+from live_page import choose_city, count, humidity_words, make_skeleton, remember, wind_words
 from loaders import CSVLoader
 from main import DATA_FILE, PLOTS
 from measured_data import load_measured
@@ -159,11 +159,13 @@ def pm25_axis(top):
 def choose_day(data):
     """City buttons and Day, Month and Year dropdowns. Returns (days of the city, the chosen day)."""
     places = st.columns([3, 0.45, 1, 1.4, 1, 0.45], vertical_alignment="bottom")
-    city = places[0].radio("City", ["Lahore", "Faisalabad"], horizontal=True, label_visibility="collapsed")
+    with places[0]:
+        city = choose_city()
     days = data[data["station"] == city]
     dates, state = days["date"], st.session_state
     if "year" not in state:
-        set_day(dates.max())
+        saved = dates[dates.dt.strftime("%Y-%m-%d") == st.query_params.get("day")]  # empty if there is no such day
+        set_day(saved.max() if len(saved) else dates.max())
     year = places[4].selectbox("Year", sorted(dates.dt.year.unique()), key="year")
     months = sorted(dates[dates.dt.year == year].dt.month.unique())
     # Streamlit forgets the choice when the list changes, so it is always set again. 2022 starts in August.
@@ -174,6 +176,7 @@ def choose_day(data):
     state["day"] = min(numbers, key=lambda number: abs(number - state["day"]))  # 31 April becomes 30 April
     number = places[2].selectbox("Day", numbers, key="day")
     day = in_month[in_month["date"].dt.day == number].iloc[0]
+    remember("day", str(day["date"].date()))
     places[1].button("", icon=":material/chevron_left:", help="Day before", on_click=move_day, args=(-1,), key="back",
                      disabled=day["date"] == dates.min())
     places[5].button("", icon=":material/chevron_right:", help="Next day", on_click=move_day, args=(1,), key="forward",

@@ -297,6 +297,24 @@ def test_dataset_page_dropdowns():
     assert any("Lahore, Tuesday 30 April 2024" in text.value for text in app.markdown)
 
 
+def test_choice_survives_a_new_server():
+    """After a cut connection only the page address is left. It must bring back the city and the day."""
+    def page():
+        from dataset_page import show_dataset_page
+        show_dataset_page()
+
+    app = AppTest.from_function(page, default_timeout=120)
+    app.query_params["city"], app.query_params["day"] = "Faisalabad", "2024-04-30"
+    app.run()
+    assert (app.radio(key="city").value, app.selectbox(key="day").value) == ("Faisalabad", 30)
+    assert any("Faisalabad, Tuesday 30 April 2024" in text.value for text in app.markdown)
+
+    wrong = AppTest.from_function(page, default_timeout=120)
+    wrong.query_params["city"], wrong.query_params["day"] = "Karachi", "hello"
+    wrong.run()
+    assert not wrong.exception and wrong.radio(key="city").value == "Lahore"
+
+
 def test_base_loader_cannot_load():
     try:
         DataLoader("x").load()

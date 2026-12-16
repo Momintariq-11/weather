@@ -2,6 +2,8 @@
 
 Programming for Artificial Intelligence, BS (AI) 5C, Group 05 (roll numbers 80, 139, 48).
 
+Online: https://airalert-alpha.vercel.app
+
 AirAlert reads daily air readings for Lahore and Faisalabad, cleans them, and uses today's readings
 to predict whether **tomorrow** will be Alert (A) or Normal (N). It then ranks days and cities by risk.
 
@@ -61,8 +63,8 @@ npx vercel env add GOOGLE_WEATHER_KEY production    # paste the key when it asks
 npx vercel --prod
 ```
 
-On the free plan Vercel closes a connection after 5 minutes; the page then connects again by itself. All visitors share
-the 100 Google requests a day.
+On the free plan Vercel closes a connection after 5 minutes; the page then connects again by itself.
+The city and day are kept in the page address, so they are not lost. All visitors share the 100 Google requests a day.
 
 `python download_data.py` downloads the data again. It is needed only once, and the downloaded files
 are already included, so `main.py` works without internet.
