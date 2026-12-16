@@ -1,0 +1,94 @@
+{
+  "medians": {
+    "pm25": 58.04,
+    "wind_speed": 6.67,
+    "humidity": 64.73
+  },
+  "alert_percentage": 8.66,
+  "by_label": {
+    "A": {
+      "pm25": 189.39,
+      "wind_speed": 4.23,
+      "humidity": 79.39
+    },
+    "N": {
+      "pm25": 62.45,
+      "wind_speed": 7.19,
+      "humidity": 60.57
+    }
+  },
+  "by_station": {
+    "Faisalabad": {
+      "pm25": 75.91,
+      "wind_speed": 7.13,
+      "humidity": 59.18
+    },
+    "Lahore": {
+      "pm25": 70.92,
+      "wind_speed": 6.74,
+      "humidity": 65.19
+    }
+  },
+  "by_month": {
+    "1": {
+      "pm25": 147.22,
+      "wind_speed": 5.38,
+      "humidity": 80.52
+    },
+    "2": {
+      "pm25": 75.99,
+      "wind_speed": 6.91,
+      "humidity": 59.44
+    },
+    "3": {
+      "pm25": 48.9,
+      "wind_speed": 7.84,
+      "humidity": 57.42
+    },
+    "4": {
+      "pm25": 37.3,
+      "wind_speed": 8.3,
+      "humidity": 42.07
+    },
+    "5": {
+      "pm25": 46.52,
+      "wind_speed": 8.62,
+      "humidity": 37.35
+    },
+    "6": {
+      "pm25": 51.16,
+      "wind_speed": 7.78,
+      "humidity": 46.63
+    },
+    "7": {
+      "pm25": 56.73,
+      "wind_speed": 7.61,
+      "humidity": 73.32
+    },
+    "8": {
+      "pm25": 49.4,
+      "wind_speed": 7.28,
+      "humidity": 73.47
+    },
+    "9": {
+      "pm25": 53.0,
+      "wind_speed": 6.49,
+      "humidity": 67.55
+    },
+    "10": {
+      "pm25": 74.88,
+      "wind_speed": 6.38,
+      "humidity": 62.53
+    },
+    "11": {
+      "pm25": 111.95,
+      "wind_speed": 5.63,
+      "humidity": 67.48
+    },
+    "12": {
+      "pm25": 127.36,
+      "wind_speed": 5.5,
+      "humidity": 72.26
+    }
+  }
+}

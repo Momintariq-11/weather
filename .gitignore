@@ -1,0 +1,5 @@
+.streamlit/secrets.toml
+.env*
+.vercel
+.DS_Store
+__pycache__/

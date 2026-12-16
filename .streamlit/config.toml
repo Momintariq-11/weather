@@ -1,0 +1,16 @@
+[server]
+showEmailPrompt = false  # do not ask for an email on the first start
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"  # hides the Deploy button
+
+[theme]
+base = "light"
+primaryColor = "#2b6f9e"
+backgroundColor = "#f1f5f8"
+secondaryBackgroundColor = "#e8eff5"
+textColor = "#1b3042"
+borderColor = "#cfdbe4"

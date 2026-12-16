@@ -1,0 +1,5 @@
+2026-12-16 17:22:32,176 WARNING Reading D11 removed as invalid: PM2.5 = -999 is outside the valid range 0-1000
+2026-12-16 17:22:32,176 WARNING Reading D04 removed as a duplicate
+2026-12-16 17:22:32,177 INFO 1 missing pm25 values filled with the median 118.00
+2026-12-16 17:22:32,178 INFO 1 missing wind_speed values filled with the median 5.00
+2026-12-16 17:22:32,191 INFO 6 missing pm25 values filled with the median 58.05

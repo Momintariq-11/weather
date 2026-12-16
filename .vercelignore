@@ -1,0 +1,13 @@
+# Upload only what the web app needs. The key (.streamlit/secrets.toml) must never be uploaded.
+/*
+!/Dockerfile.vercel
+!/requirements.txt
+!/*.py
+!/web
+!/data
+!/outputs
+!/.streamlit
+/.streamlit/secrets.toml
+/data/raw
+.DS_Store
+__pycache__

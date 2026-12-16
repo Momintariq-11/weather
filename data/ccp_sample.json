@@ -1,0 +1,14 @@
+[
+  {"id": "D01", "pm25": 215, "wind_speed": 2, "humidity": 91, "label": "A"},
+  {"id": "D02", "pm25": 318, "wind_speed": 6, "humidity": 78, "label": "A"},
+  {"id": "D03", "pm25": null, "wind_speed": 4, "humidity": 57, "label": "A"},
+  {"id": "D04", "pm25": 104, "wind_speed": 25, "humidity": 67, "label": "N"},
+  {"id": "D05", "pm25": 293, "wind_speed": 1, "humidity": 74, "label": "A"},
+  {"id": "D06", "pm25": 118, "wind_speed": 5, "humidity": 51, "label": "N"},
+  {"id": "D07", "pm25": 215, "wind_speed": 2, "humidity": 71, "label": "A"},
+  {"id": "D08", "pm25": 49, "wind_speed": 6, "humidity": 48, "label": "N"},
+  {"id": "D09", "pm25": 103, "wind_speed": 7, "humidity": 60, "label": "N"},
+  {"id": "D10", "pm25": 46, "wind_speed": null, "humidity": 55, "label": "N"},
+  {"id": "D04", "pm25": 104, "wind_speed": 25, "humidity": 67, "label": "N"},
+  {"id": "D11", "pm25": -999, "wind_speed": 25, "humidity": 72, "label": "N"}
+]

@@ -1,0 +1,6 @@
+method,accuracy,missed_smog_days,false_alerts,cost
+Rule 1 (PM2.5 > 150),0.9651,11,11,44
+Rule 2 (wind < 6),0.5095,1,308,311
+check_air() = ALERT,0.9587,10,16,46
+Logistic regression,0.9397,5,33,48
+Decision tree,0.9317,4,39,51
