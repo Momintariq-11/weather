@@ -1,10 +1,12 @@
-"""cleaning.py - validate, remove duplicates, fill missing values and summarise."""
+"""data_cleaning.py - cleans the loaded rows: drop invalid values, drop duplicates, fill gaps with the median.
+Also has the small summary helpers (averages per group, % of Alert days).
+"""
 import logging
 
 import numpy as np
 import pandas as pd
 
-from models import AirReading, AlertRecord
+from air_classes import AirReading, AlertRecord
 
 FEATURES = ["pm25", "wind_speed", "humidity"]
 COLUMNS = ["id", "station", "date"] + FEATURES + ["label"]

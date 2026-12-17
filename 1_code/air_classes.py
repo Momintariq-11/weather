@@ -1,4 +1,7 @@
-"""models.py - the classes from the CCP class diagram: AirReading, AlertRecord, Station."""
+"""air_classes.py - our three classes from the CCP class diagram: AirReading, AlertRecord, Station.
+
+The setters check every value, so a wrong reading (like PM2.5 = -999) cannot get into the data.
+"""
 from datetime import date as Date
 
 # Text that means "the station sent no value"

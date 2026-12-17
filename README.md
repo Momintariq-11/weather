@@ -9,17 +9,36 @@ to predict whether **tomorrow** will be Alert (A) or Normal (N). It then ranks d
 
 > **The air data is modelled, not measured.** The values come from computer models (Copernicus CAMS and
 > weather models) through Open-Meteo. They are not ground station readings and can differ from them.
-> This is about the dataset used by `main.py` and the Dataset page. The Live page uses **measured** PM2.5, and the Dataset page shows it in the details of a day,
+> This is about the dataset used by `run_pipeline.py` and the Dataset page. The Live page uses **measured** PM2.5, and the Dataset page shows it in the details of a day,
 > because we found that the modelled values are far too low in winter (see "The 7-day forecast").
+
+## The project in short
+
+1. **Get the data**: `download_dataset.py` downloaded daily PM2.5, wind and humidity for Lahore and Faisalabad (done once, file already included).
+2. **Read and clean it**: `file_loaders.py` reads the file, `air_classes.py` checks each value, `data_cleaning.py` removes bad rows and fills gaps.
+3. **Predict tomorrow**: `alert_models.py` tries check_air(), two simple rules and two ML models, and keeps the best one.
+4. **Show the results**: `make_plots.py` draws six graphs and `run_pipeline.py` writes the report into `1_code/outputs/`.
+5. **Website**: `app.py` opens two pages. *Live weather* shows smog now and a 7-day smog forecast (`week_forecast.py`,
+   which learns from real sensor readings downloaded by `sensor_pm25.py`). *Dataset* lets you open any day of the data.
+
+## Folders
+
+| Folder | What is inside |
+|---|---|
+| `1_code/` | all the code, the data, the outputs and the website files (everything needed to run the project) |
+| `2_ccp_report/` | the CCP report (Word and PDF) and the CCP test cases |
+| `3_flowcharts_and_diagrams/` | `flowcharts/` (pipeline, validation), `class_diagram/`, `charts/`; `.mmd` is the Mermaid source of each picture |
+| `4_brand_assets/` | `logo/`: our logo in colour, black-and-white and SVG |
 
 ## Setup and run
 
-In the Anaconda terminal or the VS Code terminal, inside this folder:
+In the Anaconda terminal or the VS Code terminal:
 
 ```
+cd 1_code
 pip install -r requirements.txt
-python test_oracle.py     # checks the code against the CCP hand calculations
-python main.py            # runs everything and fills the outputs folder
+python test_ccp_cases.py   # checks the code against the CCP hand calculations
+python run_pipeline.py     # runs everything and fills the outputs folder
 streamlit run app.py --server.address localhost   # opens the web page at http://localhost:8501
 ```
 
@@ -42,7 +61,7 @@ stay as the airport measured them: on 16 December 2026 Google said light rain in
 allows 100 requests a day. It needs a personal Gmail account, not a university or company account.
 
 1. Get the key at https://developers.google.com/maps/documentation/weather/demo-key
-2. Make the file `.streamlit/secrets.toml` with one line: `GOOGLE_WEATHER_KEY = "your key"`
+2. Make the file `1_code/.streamlit/secrets.toml` with one line: `GOOGLE_WEATHER_KEY = "your key"`
 3. Start the app again. The top line then says "Google Weather".
 
 Never share this file: delete it before you zip the project. If the key fails or the 100 requests are used, the page says
@@ -54,9 +73,10 @@ Started this way, the web page runs only on your own laptop. Press Ctrl+C in the
 ### Put it online (Vercel)
 
 Vercel runs the app as a container built from `Dockerfile.vercel`. `.vercelignore` keeps the key out of the upload.
-It needs Node.js and a free Vercel account.
+It needs Node.js and a free Vercel account. Run the commands inside `1_code`.
 
 ```
+cd 1_code
 npx vercel login
 npx vercel link
 npx vercel env add GOOGLE_WEATHER_KEY production    # paste the key when it asks
@@ -66,32 +86,36 @@ npx vercel --prod
 On the free plan Vercel closes a connection after 5 minutes; the page then connects again by itself.
 The city and day are kept in the page address, so they are not lost. All visitors share the 100 Google requests a day.
 
-`python download_data.py` downloads the data again. It is needed only once, and the downloaded files
-are already included, so `main.py` works without internet.
+Later we plan to host it on Cloudflare as well; for now Vercel is the only online version.
 
-In Jupyter, start the notebook in this folder and run `%run main.py`.
+`python download_dataset.py` downloads the data again. It is needed only once, and the downloaded files
+are already included, so `run_pipeline.py` works without internet.
 
-`python measured_data.py` downloads the measured PM2.5 again (about 2 minutes) and `python forecast.py` prints the test
+In Jupyter, start the notebook in `1_code` and run `%run run_pipeline.py`.
+
+`python sensor_pm25.py` downloads the measured PM2.5 again (about 2 minutes) and `python week_forecast.py` prints the test
 of the 7-day forecast.
 
-## Files and owners
+## Code files and owners
+
+All in `1_code/`.
 
 | File | What it does | Owner (proposed, edit to match who did the work) |
 |---|---|---|
-| `models.py` | AirReading, AlertRecord and Station classes | Roll 80 |
-| `loaders.py` | DataLoader, CSVLoader, JSONLoader | Roll 80 |
-| `download_data.py` | downloads the data and makes the daily CSV | Roll 139 |
-| `cleaning.py` | validation, duplicates, median filling, summaries | Roll 139 |
-| `viz.py` | six plots | Roll 139 |
-| `ml.py` | check_air(), two rules, AlertModel, comparison | Roll 48 |
-| `test_oracle.py` | CCP and boundary tests | Roll 48 |
-| `main.py` | runs the full pipeline | Roll 48 |
+| `air_classes.py` | AirReading, AlertRecord and Station classes | Roll 80 |
+| `file_loaders.py` | DataLoader, CSVLoader, JSONLoader | Roll 80 |
+| `download_dataset.py` | downloads the data and makes the daily CSV | Roll 139 |
+| `data_cleaning.py` | validation, duplicates, median filling, summaries | Roll 139 |
+| `make_plots.py` | six plots | Roll 139 |
+| `alert_models.py` | check_air(), two rules, the ML models and their comparison | Roll 48 |
+| `test_ccp_cases.py` | tests against the CCP hand calculations and boundary cases | Roll 48 |
+| `run_pipeline.py` | runs the full pipeline | Roll 48 |
 | `app.py` | starts the web app and its two pages | Roll 48 |
-| `forecast.py` | chance of smog and amount of PM2.5 for the next 7 days | Roll 48 |
-| `live_page.py` | page 1: weather now and smog for the next 7 days | Roll 48 |
-| `dataset_page.py` | page 2: any day of the dataset, clickable plots and tables, prediction form | Roll 48 |
-| `live_data.py` | gets the weather now (airports or Google) and the forecast (Open-Meteo or Google) | Roll 139 |
-| `measured_data.py` | gets PM2.5 measured by real sensors, makes `data/measured_daily.csv` | Roll 139 |
+| `week_forecast.py` | chance of smog and amount of PM2.5 for the next 7 days | Roll 48 |
+| `page_live_weather.py` | page 1: weather now and smog for the next 7 days | Roll 48 |
+| `page_dataset.py` | page 2: any day of the dataset, clickable plots and tables, prediction form | Roll 48 |
+| `live_weather_api.py` | gets the weather now (airports or Google) and the forecast (Open-Meteo or Google) | Roll 139 |
+| `sensor_pm25.py` | gets PM2.5 measured by real sensors, makes `data/measured_daily.csv` | Roll 139 |
 | `web/style.css` | weather theme, colours and animations for the web page | Roll 48 |
 | `web/logo.svg`, `web/logo.png` | our logo: sun, cloud and smog | Roll 48 |
 | `Dockerfile.vercel`, `.vercelignore` | put the app online on Vercel | Roll 48 |
@@ -190,7 +214,7 @@ not a good way to choose.
 (September 2022 to March 2025). The monitor measured 224 smog days and the modelled data showed only 59 of them. The winter
 mean was 245 µg/m³ measured and 114 modelled. So results on our dataset describe the modelled air, not the real air.
 
-**What it does.** `forecast.py` learns from days measured by AirGradient sensors in both cities (562 days in Lahore, 500
+**What it does.** `week_forecast.py` learns from days measured by AirGradient sensors in both cities (562 days in Lahore, 500
 in Faisalabad, from May 2025). The value of a city is the middle (median) of its sensors, and at least 3 must work.
 For each number of days ahead there is a linear regression for the amount and a logistic regression for the chance.
 Inputs: measured PM2.5 of the last 24 hours, modelled PM2.5 of today and of that day, and that day's wind and humidity.
@@ -223,8 +247,8 @@ contains daily values made from them, so the same licence applies to the file); 
 | 80/20 split is by date, not random | a random split would let the model learn from days next to the test days |
 | `class_weight="balanced"` in both models | only 8.7 % of days are Alert, and this gives them more weight |
 | Each city is one station | the data has one series per city |
-| Extra web app (`app.py`, `live_page.py`, `dataset_page.py`, `measured_data.py`, `live_data.py`, `forecast.py`) | makes the results easier to show and uses the model on today's weather |
-| Extra file `download_data.py` | keeps all downloading code in one place |
+| Extra web app (`app.py`, `page_live_weather.py`, `page_dataset.py`, `sensor_pm25.py`, `live_weather_api.py`, `week_forecast.py`) | makes the results easier to show and uses the model on today's weather |
+| Extra file `download_dataset.py` | keeps all downloading code in one place |
 | `check_air()` ADVISORY counts as Normal in the comparison | the target has only two classes |
 
 ## Limits

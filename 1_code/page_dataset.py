@@ -1,6 +1,6 @@
-"""dataset_page.py - page 2: the Lahore and Faisalabad dataset, day by day. Needs the files made by main.py.
+"""page_dataset.py - website page 2: browse the dataset day by day for either city.
 
-Every chart and table can be clicked to open the day behind it.
+Needs the files that run_pipeline.py makes. Click any bar, point or table row to open that day.
 """
 import calendar
 import html
@@ -10,15 +10,16 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from cleaning import FEATURES, clean
-from download_data import ALERT_LIMIT
-from live_page import choose_city, count, humidity_words, make_skeleton, remember, wind_words
-from loaders import CSVLoader
-from main import DATA_FILE, PLOTS
-from measured_data import load_measured
-from ml import MISSED_DAY_COST, add_tomorrow, check_air, choose_model, compare_all, make_models, predict_all, split_by_date
-from models import AirReading
-from viz import GOLD, ORANGE, TEAL, VIOLET
+from data_cleaning import FEATURES, clean
+from download_dataset import ALERT_LIMIT
+from page_live_weather import choose_city, count, humidity_words, make_skeleton, remember, wind_words
+from file_loaders import CSVLoader
+from run_pipeline import DATA_FILE, PLOTS
+from sensor_pm25 import load_measured
+from alert_models import (MISSED_DAY_COST, add_tomorrow, check_air, choose_model, compare_all, make_models,
+                          predict_all, split_by_date)
+from air_classes import AirReading
+from make_plots import GOLD, ORANGE, TEAL, VIOLET
 
 TABLE_FILE = "outputs/model_comparison.csv"
 CLEAN_FILE = "outputs/cleaned_dataset.csv"
@@ -29,7 +30,7 @@ DAY_COLOURS = alt.Color("kind:N", title=None, scale=alt.Scale(domain=["Normal", 
 
 @st.cache_resource(show_spinner=False)  # train once, not every time a button is pressed
 def train_model():
-    """Train the same models as main.py and return (selected model, test rows, predictions of every method)."""
+    """Train the same models as run_pipeline.py and return (selected model, test rows, predictions of every method)."""
     df, _ = clean(CSVLoader(DATA_FILE).load())
     train, test = split_by_date(add_tomorrow(df))
     models = make_models()
@@ -326,7 +327,7 @@ def show_report(data, city):
 
 def show_dataset_page():
     if not all(os.path.exists(path) for path in (TABLE_FILE, CLEAN_FILE)):
-        st.warning("No results yet. Run main.py first.")
+        st.warning("No results yet. Run run_pipeline.py first.")
         return
     loading = st.empty()
     if "dataset_loaded" not in st.session_state:  # only the first time, while the models train

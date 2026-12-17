@@ -1,11 +1,15 @@
-"""ml.py - check_air(), the two simple rules, and the two scikit-learn models."""
+"""alert_models.py - everything that decides "Alert or Normal for tomorrow".
+
+check_air() from the CCP, two simple rules, and two trained models (logistic regression, decision tree).
+They are all tested on the same days, and the one with the lowest cost is chosen.
+"""
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-from cleaning import FEATURES
+from data_cleaning import FEATURES
 
 # One missed smog day is treated as being as bad as this many false alerts (see README)
 MISSED_DAY_COST = 3

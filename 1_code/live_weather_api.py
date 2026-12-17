@@ -1,8 +1,8 @@
-"""live_data.py - the weather now and the forecast.
+"""live_weather_api.py - gets the weather right now and the forecast from the internet.
 
-With a Google key:  Google Weather, the same company as the weather on Android phones (see README)
-Without a key:      now = measured reports (METAR) from the airports, next days = Open-Meteo.com
-The sky, rain, smoke and fog come from the airport report, because it is measured.
+With a Google key: Google Weather (see README).
+Without a key:     "now" comes from the airport weather reports (METAR), the next days from Open-Meteo.com.
+Sky, rain, smoke and fog always come from the airport, because the airport actually measures them.
 """
 import json
 import math
@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 import pandas as pd
 
-from download_data import AIR_URL, CITIES, MIN_HOURS, MIN_PM25, NEW_NAMES
+from download_dataset import AIR_URL, CITIES, MIN_HOURS, MIN_PM25, NEW_NAMES
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 REPORT_URL = "https://aviationweather.gov/api/data/metar"
@@ -189,7 +189,7 @@ def daily_means(air, weather):
     hourly = pd.DataFrame(weather["hourly"]).merge(pd.DataFrame(air["hourly"]), on="time", how="left")
     hourly = hourly.rename(columns=NEW_NAMES)
     numbers = hourly[["pm25", "wind_speed", "humidity"]].astype(float)
-    numbers["pm25"] = numbers["pm25"].where(numbers["pm25"] >= MIN_PM25)  # source fault, see download_data.py
+    numbers["pm25"] = numbers["pm25"].where(numbers["pm25"] >= MIN_PM25)  # source fault, see download_dataset.py
     groups = numbers.groupby(hourly["time"].str[:10])
     return groups.mean().where(groups.count() >= MIN_HOURS)
 

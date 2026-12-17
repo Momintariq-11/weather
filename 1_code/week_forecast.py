@@ -1,6 +1,8 @@
-"""forecast.py - smog for the coming week: the chance of smog (%) and the amount of PM2.5.
+"""week_forecast.py - predicts smog for the next 7 days (chance of smog in % and the amount of PM2.5).
 
-It learns from PM2.5 measured by real sensors (measured_data.py), because the modelled PM2.5 is far too low in winter.
+We train it on real sensor readings (sensor_pm25.py) and not on the downloaded dataset,
+because the downloaded (modelled) PM2.5 turned out to be much too low in winter.
+Run:  python week_forecast.py   (prints how well it did on the newest 20 % of days)
 """
 import numpy as np
 import pandas as pd
@@ -8,7 +10,7 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from download_data import ALERT_LIMIT
+from download_dataset import ALERT_LIMIT
 
 # US EPA air quality levels for the daily mean PM2.5 (2024 limits)
 LEVELS = [(9, "Good"), (35.4, "Moderate"), (55.4, "Unhealthy for sensitive groups"),
@@ -98,8 +100,8 @@ def predict_week(means, today, measured, model):
     return week
 
 
-if __name__ == "__main__":  # test on the newest 20 % of the sensor days: python forecast.py
-    from measured_data import load_measured
+if __name__ == "__main__":  # test on the newest 20 % of the sensor days: python week_forecast.py
+    from sensor_pm25 import load_measured
     data = load_measured()
     dates = sorted(data.loc[data["source"] == "AirGradient", "date"].unique())
     cut = dates[int(len(dates) * 0.8)]

@@ -1,4 +1,4 @@
-"""live_page.py - page 1: the weather and smog now, and the smog prediction for the next days."""
+"""page_live_weather.py - website page 1: weather and smog right now, and the smog forecast for the next days."""
 import html
 import os
 from urllib.error import HTTPError
@@ -6,10 +6,10 @@ from urllib.error import HTTPError
 import pandas as pd
 import streamlit as st
 
-from download_data import ALERT_LIMIT
-from forecast import ADVICE, WeekModel, air_level, predict_week
-from live_data import get_google, get_live, google_days, google_now, join_google, part_of_day
-from measured_data import last_24_hours, load_measured, sensors_now
+from download_dataset import ALERT_LIMIT
+from week_forecast import ADVICE, WeekModel, air_level, predict_week
+from live_weather_api import get_google, get_live, google_days, google_now, join_google, part_of_day
+from sensor_pm25 import last_24_hours, load_measured, sensors_now
 
 CITIES = ["Lahore", "Faisalabad"]
 

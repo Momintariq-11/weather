@@ -1,4 +1,4 @@
-"""viz.py - six labelled plots. Each has a one-line interpretation written under it."""
+"""make_plots.py - draws the six graphs saved in outputs/plots. Each graph has one line under it explaining it."""
 import calendar
 import os
 
@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from matplotlib.colors import LinearSegmentedColormap
 
-from cleaning import FEATURES, group_average
-from ml import MISSED_DAY_COST
+from data_cleaning import FEATURES, group_average
+from alert_models import MISSED_DAY_COST
 
 NAMES = {"pm25": "PM2.5 (µg/m³)", "wind_speed": "Wind speed (km/h)", "humidity": "Humidity (%)"}
 TEAL, ORANGE = "#0084b0", "#db6a12"  # Normal = teal, Alert = orange

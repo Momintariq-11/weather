@@ -1,4 +1,7 @@
-"""loaders.py - read CSV and JSON files. Bad files and bad rows are logged, never a crash."""
+"""file_loaders.py - reads the CSV and JSON data files (DataLoader, CSVLoader, JSONLoader).
+
+A bad file or a bad row is written to the error log and skipped; the program never crashes on it.
+"""
 import csv
 import json
 import logging

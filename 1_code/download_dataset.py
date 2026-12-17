@@ -1,7 +1,9 @@
-"""download_data.py - download Lahore and Faisalabad data from Open-Meteo and make one daily CSV.
+"""download_dataset.py - downloads the air and weather data for Lahore and Faisalabad (Aug 2022 - Nov 2026).
 
-Run it once (needs internet). main.py only reads the saved CSV, so it works offline.
-Data: Open-Meteo.com (CC BY 4.0). These are modelled values, not ground station readings.
+We only had to run this once. It saves data/pakistan_daily.csv (one row per city per day),
+which is already in the project, so the rest of the code works without internet.
+Data: Open-Meteo.com (CC BY 4.0). Note: these are computer-model values, not real station readings.
+Run:  python download_dataset.py
 """
 import json
 import os
@@ -55,7 +57,7 @@ def make_daily(city, air, weather):
 
     day = hourly["time"].str[:10].rename("date")  # "2022-08-05T13:00" -> "2022-08-05"
     groups = hourly.drop(columns="time").groupby(day)
-    # Days with too few hours stay empty here. cleaning.py fills them with the median.
+    # Days with too few hours stay empty here. data_cleaning.py fills them with the median.
     daily = groups.mean().where(groups.count() >= MIN_HOURS)
     # Label the unrounded mean. A day with no PM2.5 value gets no label.
     daily["label"] = [None if pd.isna(value) else "A" if value > ALERT_LIMIT else "N"

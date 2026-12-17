@@ -1,10 +1,13 @@
-"""app.py - the AirAlert web app. Double-click start_airalert.command, or run: streamlit run app.py"""
+"""app.py - starts the AirAlert website (two pages: Live weather and Dataset).
+
+Run:  streamlit run app.py   (or double-click start_airalert.command on the Mac)
+"""
 import os
 
 import streamlit as st
 
-from dataset_page import show_dataset_page
-from live_page import show_live_page
+from page_dataset import show_dataset_page
+from page_live_weather import show_live_page
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))  # works from any folder
 

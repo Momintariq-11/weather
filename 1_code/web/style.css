@@ -1,4 +1,4 @@
-/* style.css - the weather theme for app.py. Flat colours only. */
+/* style.css - colours, weather backgrounds and animations for the website (loaded by app.py). */
 :root { --ink: #1b3042; --blue: #2b6f9e; --haze: #7b6a55; --amber: #d07a12; --muted: #536878; --line: #cfdbe4;
         --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
         --ease: cubic-bezier(.32, .72, 0, 1);  /* fast start, soft stop */

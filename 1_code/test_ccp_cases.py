@@ -1,18 +1,20 @@
-"""test_oracle.py - checks the code against the CCP hand calculations and boundary cases.
-Run: python test_oracle.py
+"""test_ccp_cases.py - our tests. Checks the code against the hand calculations in the CCP report
+and the boundary cases (empty file, -999, duplicate IDs, values right on the limit, ...).
+
+Run:  python test_ccp_cases.py
 """
 import os
 import tempfile
 from collections import Counter
 
-from cleaning import alert_percentage, clean, group_average
-from forecast import ADVICE, LEVELS, WeekModel, air_level, make_pairs, predict_week, smog_answer
-from live_data import (MEASURED, daily_means, describe_forecast, describe_report, google_days, google_kind, google_now, join_google,
+from data_cleaning import alert_percentage, clean, group_average
+from week_forecast import ADVICE, LEVELS, WeekModel, air_level, make_pairs, predict_week, smog_answer
+from live_weather_api import (MEASURED, daily_means, describe_forecast, describe_report, google_days, google_kind, google_now, join_google,
                        measured_now, part_of_day)
-from loaders import CSVLoader, DataLoader, JSONLoader
-from ml import add_tomorrow, check_air, choose_model, evaluate, make_models, rule_1, rule_2, run_check_air, split_by_date
-from measured_data import city_mean
-from models import AirReading, AlertRecord, Station
+from file_loaders import CSVLoader, DataLoader, JSONLoader
+from alert_models import add_tomorrow, check_air, choose_model, evaluate, make_models, rule_1, rule_2, run_check_air, split_by_date
+from sensor_pm25 import city_mean
+from air_classes import AirReading, AlertRecord, Station
 
 import pandas as pd
 from streamlit.testing.v1 import AppTest
@@ -284,7 +286,7 @@ def test_live_daily_means_need_18_hours():
 
 def test_dataset_page_dropdowns():
     def page():
-        from dataset_page import show_dataset_page
+        from page_dataset import show_dataset_page
         show_dataset_page()
 
     app = AppTest.from_function(page, default_timeout=120).run()
@@ -300,7 +302,7 @@ def test_dataset_page_dropdowns():
 def test_choice_survives_a_new_server():
     """After a cut connection only the page address is left. It must bring back the city and the day."""
     def page():
-        from dataset_page import show_dataset_page
+        from page_dataset import show_dataset_page
         show_dataset_page()
 
     app = AppTest.from_function(page, default_timeout=120)

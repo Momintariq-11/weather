@@ -1,5 +1,7 @@
-"""main.py - runs the whole AirAlert pipeline:
-load -> validate -> clean -> analyse -> model -> visualise -> report
+"""run_pipeline.py - the main program. Runs every step in order and fills the outputs folder.
+
+Steps: load the file -> check the values -> clean -> averages -> train and compare models -> plots -> report
+Run:  python run_pipeline.py   (works offline, it only reads data/pakistan_daily.csv)
 """
 import json
 import logging
@@ -9,11 +11,11 @@ from collections import Counter
 
 import pandas as pd
 
-from cleaning import alert_percentage, clean, group_average, month_average
-from loaders import CSVLoader, JSONLoader
-from ml import add_tomorrow, choose_model, compare_all, make_models, run_check_air, split_by_date
-from models import AirReading, AlertRecord, Station
-from viz import make_all_plots
+from data_cleaning import alert_percentage, clean, group_average, month_average
+from file_loaders import CSVLoader, JSONLoader
+from alert_models import add_tomorrow, choose_model, compare_all, make_models, run_check_air, split_by_date
+from air_classes import AirReading, AlertRecord, Station
+from make_plots import make_all_plots
 
 DATA_FILE = "data/pakistan_daily.csv"
 SAMPLE_FILE = "data/ccp_sample.json"
@@ -69,7 +71,7 @@ def main():
     rows = CSVLoader(DATA_FILE).load()
     df, medians = clean(rows)
     if df.empty:
-        sys.exit("No data to analyse. Run download_data.py first, then see outputs/error_log.txt")
+        sys.exit("No data to analyse. Run download_dataset.py first, then see outputs/error_log.txt")
     df.to_csv("outputs/cleaned_dataset.csv", index=False)
     print(f"\nReal dataset: {len(rows)} rows loaded, {len(df)} kept, {alert_percentage(df):.1f} % Alert")
 

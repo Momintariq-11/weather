@@ -1,8 +1,8 @@
-"""measured_data.py - PM2.5 measured by real sensors in Lahore and Faisalabad. Free, no API key.
+"""sensor_pm25.py - downloads PM2.5 measured by real sensors in Lahore and Faisalabad (free, no key needed).
 
-Now and since May 2025: public AirGradient sensors (CC BY-SA 4.0), map-data.airgradient.com
-Lahore, September 2022 to March 2025: the US Consulate's monitor, from the OpenAQ archive
-Run this file once (needs internet) to make data/measured_daily.csv. The live page learns from that file.
+Since May 2025: public AirGradient sensors (CC BY-SA 4.0), map-data.airgradient.com
+Sep 2022 - Mar 2025 (Lahore only): the US Consulate's monitor, from the OpenAQ archive
+Run once to make data/measured_daily.csv:  python sensor_pm25.py   (takes about 2 minutes)
 """
 import gzip
 import io
@@ -14,8 +14,8 @@ from urllib.request import urlopen
 
 import pandas as pd
 
-from download_data import AIR_URL, CITIES, MIN_HOURS
-from live_data import HISTORY_URL, HOURLY, daily_means, get_json
+from download_dataset import AIR_URL, CITIES, MIN_HOURS
+from live_weather_api import HISTORY_URL, HOURLY, daily_means, get_json
 
 SENSOR_URL = "https://map-data.airgradient.com/map/api/v1/"
 ARCHIVE_URL = "https://openaq-data-archive.s3.amazonaws.com/"
